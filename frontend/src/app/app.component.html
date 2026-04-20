@@ -1,0 +1,32 @@
+<div class="app-shell">
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__brand">
+        <span class="app-header__icon">₹</span>
+        <span class="app-header__title">Expense Tracker</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="app-layout">
+
+      <!-- Left: Add expense form -->
+      <aside class="app-sidebar">
+        <app-expense-form
+          (expenseCreated)="onExpenseCreated($event)"
+        ></app-expense-form>
+      </aside>
+
+      <!-- Right: Expense list -->
+      <section class="app-content">
+        <app-expense-list
+          [refreshTrigger]="lastCreatedExpense"
+        ></app-expense-list>
+      </section>
+
+    </div>
+  </main>
+
+</div>
